@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carton Rewards | Claim</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <header class="topbar glass">
+      <h1>🧾 Carton Rewards</h1>
+      <nav>
+        <a href="/index.html" class="active">Claim</a>
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/profile.html">Profile</a>
+        <a href="/admin.html">Admin</a>
+      </nav>
+      <div class="user-actions">
+        <span id="userPill" class="user-pill">...</span>
+        <button id="logoutBtn" class="ghost-btn">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card hero tilt">
+        <h2>Claim your points</h2>
+        <p>1 carton = 1 point. Bills are validated with official records before points are added.</p>
+      </section>
+
+      <section class="card tilt">
+        <h3>Your account summary</h3>
+        <p id="accountSummary" class="message ok">Loading...</p>
+      </section>
+
+      <section class="card tilt">
+        <form id="claimForm" class="grid-form">
+          <label>
+            Bill Number
+            <input type="text" id="billNumber" required placeholder="e.g. INV-2026-1023" />
+          </label>
+          <label>
+            Cartons Purchased
+            <input type="number" id="cartons" min="1" required placeholder="e.g. 12" />
+          </label>
+          <button type="submit">Claim points</button>
+        </form>
+        <p id="claimMessage" class="message"></p>
+      </section>
+
+      <section class="card tilt">
+        <h3>Reward tiers</h3>
+        <div id="rewardTiers" class="tier-grid"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/js/claim.js"></script>
+    <script type="module" src="/src/js/ui-effects.js"></script>
+  </body>
+</html>

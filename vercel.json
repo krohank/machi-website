@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "^/$", "dest": "/login.html" },
+    { "src": "^/claim/?$", "dest": "/index.html" },
+    { "src": "^/login/?$", "dest": "/login.html" },
+    { "src": "^/register/?$", "dest": "/register.html" },
+    { "src": "^/admin/?$", "dest": "/admin.html" },
+    { "src": "^/dashboard/?$", "dest": "/dashboard.html" },
+    { "src": "^/profile/?$", "dest": "/profile.html" },
+    { "handle": "filesystem" }
+  ]
+}
