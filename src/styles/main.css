@@ -1,0 +1,169 @@
+:root {
+  --bg: #0f172a;
+  --card: #111827;
+  --muted: #94a3b8;
+  --text: #e2e8f0;
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+  --danger: #fb7185;
+  --success: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Segoe UI, sans-serif;
+  background: radial-gradient(circle at top right, #1e293b 0%, var(--bg) 55%);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #1f2937;
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.topbar a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.topbar a.active,
+.topbar a:hover {
+  border-color: #334155;
+  color: #fff;
+}
+
+.container {
+  width: min(1000px, 95%);
+  margin: 1.25rem auto 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 1rem;
+  background: linear-gradient(145deg, #0f172a, var(--card));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.hero h2 {
+  margin-bottom: 0.4rem;
+}
+
+.hero p,
+p {
+  color: var(--muted);
+}
+
+.grid-form {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.92rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #334155;
+}
+
+input {
+  background: #0b1220;
+  color: #fff;
+}
+
+button {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #0f172a;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  align-self: end;
+}
+
+.message {
+  min-height: 1.25rem;
+  color: var(--danger);
+  margin-top: 0.8rem;
+}
+
+.message.ok {
+  color: var(--success);
+}
+
+.tier-grid {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.tier-card {
+  border: 1px solid #334155;
+  background: #0b1220;
+  border-radius: 12px;
+  padding: 0.8rem;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.6rem;
+  border-bottom: 1px solid #1f2937;
+  font-size: 0.95rem;
+}
+
+.pill {
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.pill.claimed {
+  background: rgba(52, 211, 153, 0.2);
+  color: #6ee7b7;
+}
+
+.pill.open {
+  background: rgba(251, 113, 133, 0.2);
+  color: #fda4af;
+}
