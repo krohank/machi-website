@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carton Rewards | Admin</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>⚙️ Admin Panel</h1>
+      <nav>
+        <a href="/index.html">Claim</a>
+        <a href="/admin.html" class="active">Admin</a>
+        <a href="/dashboard.html">Dashboard</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Register bill purchase data</h2>
+        <p>Only pre-registered bills can be claimed. This blocks fake carton entries.</p>
+        <form id="billForm" class="grid-form">
+          <label>
+            Bill Number
+            <input type="text" id="billNumber" required placeholder="e.g. INV-2026-1023" />
+          </label>
+          <label>
+            Customer ID (optional)
+            <input type="text" id="customerId" placeholder="e.g. 0300xxxxxxx" />
+          </label>
+          <label>
+            Cartons Purchased
+            <input type="number" id="cartons" min="1" required />
+          </label>
+          <button type="submit">Save bill</button>
+        </form>
+        <p id="billMessage" class="message"></p>
+      </section>
+
+      <section class="card">
+        <h3>Latest bills</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bill</th>
+                <th>Customer</th>
+                <th>Cartons</th>
+                <th>Claimed</th>
+              </tr>
+            </thead>
+            <tbody id="billTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/js/admin.js"></script>
+  </body>
+</html>
