@@ -53,7 +53,7 @@ During claim:
 ### If you see `404: NOT_FOUND` on the root URL
 - Ensure the Vercel project **Root Directory** points to this repo folder.
 - Confirm the deployment logs show Vite build completed and uploaded `dist/index.html`.
-- This repository includes `vercel.json` with explicit build/output settings and route rewrites for `/`, `/admin`, and `/dashboard`.
+- This repository includes `vercel.json` using `@vercel/static-build` with `dist` output and explicit routes for `/`, `/admin`, and `/dashboard`.
 
 ## Suggested Firestore rules (starter)
 Use stronger auth for production. Example only:
