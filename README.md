@@ -44,8 +44,16 @@ During claim:
 ## Deploy to Vercel
 1. Push to GitHub.
 2. Import repo in Vercel.
-3. Add the same `VITE_FIREBASE_*` env vars in Vercel project settings.
-4. Deploy.
+3. In project settings, keep:
+   - **Build Command**: `npm run build`
+   - **Output Directory**: `dist`
+4. Add the same `VITE_FIREBASE_*` env vars in Vercel project settings.
+5. Deploy.
+
+### If you see `404: NOT_FOUND` on the root URL
+- Ensure the Vercel project **Root Directory** points to this repo folder.
+- Confirm the deployment logs show Vite build completed and uploaded `dist/index.html`.
+- This repository includes `vercel.json` with explicit build/output settings and route rewrites for `/`, `/admin`, and `/dashboard`.
 
 ## Suggested Firestore rules (starter)
 Use stronger auth for production. Example only:
